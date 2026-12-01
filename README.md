@@ -1,15 +1,16 @@
 # Claude (subscription) for Buzz
 
-**Private, for personal use only. Do not publish or share this plugin.**
+**For personal use, on your own Claude Code sign-in.** The source is public, but the plugin isn't
+offered as a product: no builds are published, and it isn't listed anywhere to install.
 
 A [Buzz](https://github.com/block/buzz-app) desktop plugin (`claude-subscription`) that adds a
 **Claude (subscription)** harness: Buzz agents that run on *your own* signed-in Claude Code, using
 your Claude subscription instead of an Anthropic API key.
 
 Buzz's built-in Claude harness only accepts an API key. Anthropic's terms say third-party products
-shouldn't offer claude.ai (subscription) sign-in unless Anthropic approves them, so this plugin is
-kept private to its owner's own computer and agents. Agents running on it use your subscription's
-usage limits.
+shouldn't offer claude.ai (subscription) sign-in unless Anthropic approves them, so this plugin
+isn't offered as one: whoever runs it does so from a checkout, on their own computer, with their own
+Claude Code sign-in. Agents running on it use your subscription's usage limits.
 
 ## What it does
 

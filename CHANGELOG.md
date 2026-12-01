@@ -7,6 +7,8 @@
   unless `CLAUDE_CODE_ARTIFACT` is set; each session now sets it from the agent's new **Settings →
   Artifacts** (On by default). The setting stays on this computer.
 - The live test checks the Artifact tool is offered with Artifacts on and not with it off.
+- README and AGENTS.md: the repo is public; the plugin is still for personal use and isn't offered as
+  a product (no builds, no listing).
 
 ## 1.3.0 (2026-11-19)
 
