@@ -31,12 +31,26 @@ export const ENV: Readonly<Record<string, string | null>> = {
   CLAUDE_PID: null,
 };
 
+/** The platform tool that turns on Claude Code's Artifact tool for a session. */
+export const ARTIFACT = "Artifact";
+
+/** Claude Code keeps its Artifact tool off when it runs under the Agent SDK,
+ * as it does in `claude-agent-acp`, unless `CLAUDE_CODE_ARTIFACT` is set. Set
+ * per session, since every agent's sessions share one process; "0" keeps it
+ * off even when the app was started with it set. */
+export const sessionEnv = (platform: readonly unknown[] = []) => ({
+  CLAUDE_CODE_ARTIFACT: platform.includes(ARTIFACT) ? "1" : "0",
+});
+
 export const CLAUDE: AcpHooks = {
   label: "Claude",
   program: "claude",
   missing:
     "npx is not on your PATH, so Claude can't start. Install Node.js 22 or later, and sign in to Claude Code with `claude`.",
   env: ENV,
+  newSessionMeta: (_buzz, { platform }) => ({
+    claudeCode: { options: { env: sessionEnv(platform) } },
+  }),
   select: async (claude, session, want) => {
     let levels:
       | { id: string | undefined; values: string[] | undefined }

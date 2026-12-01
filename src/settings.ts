@@ -17,6 +17,9 @@ export type Config = Readonly<{
   workspace: string;
   /** Whether each thread is its own session, or the whole channel is one. */
   scope: Scope;
+  /** Whether Claude can publish pages as Artifacts on the claude.ai account
+   * Claude Code is signed in to. Kept on this computer, like its sign-in. */
+  artifacts: "on" | "off";
 }>;
 export const DEFAULT_CONFIG: Config = Object.freeze({
   mode: "",
@@ -25,6 +28,7 @@ export const DEFAULT_CONFIG: Config = Object.freeze({
   instructions: "",
   workspace: "~/.buzz",
   scope: "thread",
+  artifacts: "on",
 });
 /** A saved config, filled from the defaults. New agent can't refuse a typed
  * path, so a blank or relative workspace runs in the default one rather than
@@ -39,6 +43,7 @@ export const config = (value: unknown): Config => {
   return {
     ...merged,
     scope: merged.scope === "channel" ? "channel" : "thread",
+    artifacts: merged.artifacts === "off" ? "off" : "on",
     workspace: validWorkspace(workspace) ? workspace : DEFAULT_CONFIG.workspace,
   };
 };

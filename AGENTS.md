@@ -1,14 +1,15 @@
 # Instructions for coding agents
 
-This repo is a **private** Buzz desktop plugin (`claude-subscription`) that registers an agent harness
+This repo is a public, personal-use Buzz desktop plugin (`claude-subscription`) that registers an agent harness
 whose turns run on the owner's own signed-in Claude Code, through the Claude Code ACP adapter. Read
 [README.md](README.md) first.
 
 ## Hard rules
 
-- **The plugin stays private.** Never publish it, attach a build anywhere, make the repo public, or
-  add a way to share the plugin: subscription sign-in in third-party products needs Anthropic's
-  approval.
+- **Public source, personal use.** The repo is public, but the plugin isn't offered as a product:
+  never attach a build, list it in a plugin directory or marketplace, or add a way to share or
+  install it from Buzz. Subscription sign-in in third-party products needs Anthropic's approval, so
+  each person runs it from a checkout on their own Claude Code sign-in.
 - **Share lists Buzz's own Claude, never this plugin.** Buzz's agent menu offers Share for a type
   with `exportShared` (`src/settings.ts`); a share's instructions come from `carry`. It names Buzz's
   `claude` runtime and the model, so whoever adds the agent runs Buzz's Claude harness on their own

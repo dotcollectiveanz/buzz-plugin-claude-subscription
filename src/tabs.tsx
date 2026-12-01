@@ -1,6 +1,6 @@
 // Claude's New agent choices, agent settings and activity: its permission
-// mode, model and thinking level, instructions, folder and conversation scope,
-// and its conversations' transcripts. Modes, models and levels are listed from
+// mode, model and thinking level, instructions, folder, conversation scope and
+// Artifacts, and its conversations' transcripts. Modes, models and levels are listed from
 // `claude-agent-acp`; transcripts are Claude Code's own.
 import type { ReactNode } from "react";
 import { validWorkspace } from "./acp/shims";
@@ -27,6 +27,12 @@ const SCOPES: readonly Choice[] = [
   { value: "thread", label: "One conversation per thread" },
   { value: "channel", label: "One conversation per channel" },
 ];
+const ARTIFACTS: readonly Choice[] = [
+  { value: "on", label: "On" },
+  { value: "off", label: "Off" },
+];
+const ARTIFACTS_DESCRIPTION =
+  "Lets Claude publish pages as Artifacts on the claude.ai account Claude Code is signed in to. They start private.";
 const WORKSPACE_DESCRIPTION =
   "The folder Claude works in. Use ~/ for your home folder.";
 const WORKSPACE_ERROR = "Enter an absolute or ~/… workspace path.";
@@ -362,6 +368,15 @@ export function createTabs({
                     ...draft,
                     scope: value === "channel" ? "channel" : "thread",
                   })
+                }
+              />
+              <ChoiceRow
+                title="Artifacts"
+                value={draft.artifacts}
+                choices={ARTIFACTS}
+                description={ARTIFACTS_DESCRIPTION}
+                onChange={(value) =>
+                  setDraft({ ...draft, artifacts: value === "off" ? "off" : "on" })
                 }
               />
             </SettingsGroup>

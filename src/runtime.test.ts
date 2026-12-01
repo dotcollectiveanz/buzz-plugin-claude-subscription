@@ -145,6 +145,10 @@ it("runs a mention as a turn with the kit's prompts, in the conversation's sessi
   );
   const opened = claude.received.find((m) => m.method === "session/new");
   expect(opened?.params.cwd).toBe("/home/.buzz");
+  // Claude Code's Artifact tool is on by default.
+  expect(opened?.params._meta).toEqual({
+    claudeCode: { options: { env: { CLAUDE_CODE_ARTIFACT: "1" } } },
+  });
   const prompt = claude.received.find((m) => m.method === "session/prompt");
   expect(JSON.stringify(prompt?.params)).toContain("TURN after nothing");
   expect(oc.conversations(AGENT)).toEqual([
@@ -164,6 +168,20 @@ it("runs a mention as a turn with the kit's prompts, in the conversation's sessi
     buzz.conversation,
     { cursor: JSON.stringify({ seen: 100 }) },
   );
+  oc.dispose();
+});
+
+it("keeps Claude Code's Artifact tool off for an agent with Artifacts off", async () => {
+  const buzz = fakeBuzz();
+  const claude = fakeClaude(() => ({ stopReason: "end_turn" }));
+  const oc = runtime(buzz, claude.spawn);
+  const { value, until } = delivery();
+  await oc.run({ ...value, config: { ...DEFAULT_CONFIG, artifacts: "off" } } as never);
+  await Promise.all(until);
+  const opened = claude.received.find((m) => m.method === "session/new");
+  expect(opened?.params._meta).toEqual({
+    claudeCode: { options: { env: { CLAUDE_CODE_ARTIFACT: "0" } } },
+  });
   oc.dispose();
 });
 

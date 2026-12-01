@@ -2,7 +2,7 @@
 // make a share (`src/features/agents/agent-share.ts` in buzz-app), and a type
 // change takes the old type's `carry` into the new one's `adopt`.
 import { describe, expect, it } from "vitest";
-import { adopt, carry, config, DEFAULT_CONFIG, exportShared } from "./settings";
+import { adopt, carry, config, DEFAULT_CONFIG, exportShared, syncedSettings } from "./settings";
 
 describe("share", () => {
   it("lists Buzz's Claude runtime with the model and instructions", () => {
@@ -16,6 +16,15 @@ describe("share", () => {
   it("lists Claude's own default model as none", () => {
     expect(exportShared(DEFAULT_CONFIG)).toEqual({ runtime: "claude", model: "" });
     expect(exportShared({ model: "  " })).toEqual({ runtime: "claude", model: "" });
+  });
+});
+
+describe("artifacts", () => {
+  it("is on unless set off, and stays on this computer", () => {
+    expect(config({}).artifacts).toBe("on");
+    expect(config({ artifacts: "nonsense" }).artifacts).toBe("on");
+    expect(config({ artifacts: "off" }).artifacts).toBe("off");
+    expect(syncedSettings(config({ artifacts: "off" }))).not.toHaveProperty("artifacts");
   });
 });
 
