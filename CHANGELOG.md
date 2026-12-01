@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.4.0 (2026-12-01)
+
+- **Artifacts:** Claude can publish pages as Artifacts on the claude.ai account Claude Code is
+  signed in to, and reply with the link. Claude Code turns its Artifact tool off under the Agent SDK
+  unless `CLAUDE_CODE_ARTIFACT` is set; each session now sets it from the agent's new **Settings →
+  Artifacts** (On by default). The setting stays on this computer.
+- The live test checks the Artifact tool is offered with Artifacts on and not with it off.
+
 ## 1.3.0 (2026-11-19)
 
 - **Huddle voice:** Claude (subscription) agents can join a Huddle and talk. `google/gemini-2.5-flash` transcribes your speech, the agent works on it in

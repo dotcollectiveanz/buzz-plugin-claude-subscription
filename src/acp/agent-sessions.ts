@@ -15,6 +15,7 @@ import { codeOf } from "./steps";
 import type {
   ActivityReceipt,
   Choice,
+  PlatformTools,
   ResolveDirectory,
   Settled,
   ToolServer,
@@ -121,6 +122,8 @@ export type Launch = Readonly<{
   /** The agent's working directory, absolute or `~/…`. */
   workspace: string;
   systemPrompt: string;
+  /** Built-ins beside the Buzz tools, for harnesses that take them. */
+  platform?: PlatformTools;
 }>;
 
 export type SessionsOptions = Readonly<{
@@ -586,6 +589,7 @@ export class AgentSessions {
         ...(named ? { named } : {}),
         tools: this.options.tools,
         choice: this.options.choice,
+        ...(launch.platform ? { platform: launch.platform } : {}),
       });
     let session: AcpSession;
     try {

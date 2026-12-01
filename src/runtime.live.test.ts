@@ -90,9 +90,14 @@ const serveMcp = async (handler: (message: unknown) => Promise<unknown>) => {
 };
 
 describe.skipIf(!LIVE)("the runtime against claude-agent-acp", () => {
-  it("runs a turn whose Buzz send reaches the conversation, then reads its transcript", {
+  // With Artifacts on, Claude Code offers its Artifact tool; the turn only
+  // says whether it has it, so nothing is published.
+  it.each([
+    ["on", "yes"],
+    ["off", "no"],
+  ] as const)("runs a turn whose Buzz send reaches the conversation, then reads its transcript (Artifacts %s)", {
     timeout: 240_000,
-  }, async () => {
+  }, async (artifacts, has) => {
     const sends: { conversation: string; text: string }[] = [];
     const conversation = Object.freeze({
       key: `${CHANNEL}/${ROOT}`,
@@ -137,7 +142,8 @@ describe.skipIf(!LIVE)("the runtime against claude-agent-acp", () => {
         systemPrompt: async () =>
           "You are Ada, an agent in a chat app. Use the Buzz send tool to reply.",
         turnPrompt: async () => ({
-          text: "Call the Buzz send tool once with the text `pong` and final true.",
+          text:
+            "Call the Buzz send tool once with final true and the text `pong artifact:yes` if you have a tool named Artifact, or `pong artifact:no` if you don't. Don't call any other tool.",
           cursor: JSON.stringify({ seen: 1 }),
           restore: () => {},
         }),
@@ -171,7 +177,7 @@ describe.skipIf(!LIVE)("the runtime against claude-agent-acp", () => {
       await runtime.run({
         trigger: { type: "mention", event: { id: ROOT, tags: [["h", CHANNEL]] } },
         agent: { key: AGENT, pubkey: AGENT, owner: "b".repeat(64), name: "Ada" },
-        config: { ...DEFAULT_CONFIG, model: MODEL, workspace },
+        config: { ...DEFAULT_CONFIG, model: MODEL, workspace, artifacts },
         channelId: CHANNEL,
         signal: new AbortController().signal,
         workingUntil: (done: Promise<unknown>) => until.push(done),
@@ -181,6 +187,7 @@ describe.skipIf(!LIVE)("the runtime against claude-agent-acp", () => {
       expect(sends).toEqual([
         { conversation: conversation.key, text: expect.stringContaining("pong") },
       ]);
+      expect(sends[0]?.text).toContain(`artifact:${has}`);
       expect(agents.harness.reply).not.toHaveBeenCalled();
       const [saved] = runtime.conversations(AGENT);
       expect(saved?.sessions).toHaveLength(1);

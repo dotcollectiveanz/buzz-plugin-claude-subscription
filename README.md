@@ -18,8 +18,13 @@ usage limits.
 - **One session per conversation.** Each thread (or each channel, if you choose) is one continuing
   Claude Code session, with the Buzz tools.
 - **Settings:** Permissions (Claude Code's permission mode: Manual, Accept edits, Plan, Auto, Bypass),
-  Model and Thinking, listed from your Claude Code, and Instructions; then Workspace and
-  Conversations (per thread or per channel).
+  Model and Thinking, listed from your Claude Code, and Instructions; then Workspace,
+  Conversations (per thread or per channel) and Artifacts.
+- **Artifacts.** Claude can publish pages (an HTML report, a dashboard) as Artifacts on the claude.ai
+  account Claude Code is signed in to, and reply with the link. They start private. On by default;
+  turn it off per agent in Settings → Artifacts. Claude Code keeps its Artifact tool off under the
+  Agent SDK unless `CLAUDE_CODE_ARTIFACT` is set, so the plugin sets it for each session (`1` on,
+  `0` off). This setting stays on the computer, like the sign-in it publishes with.
 - **Activity:** the agent's conversations, whether each is working, and each one's transcript, read
   from Claude Code's own history in `~/.claude/projects`.
 - **Share to the Marketplace.** The agent's card menu offers **Share**, as for Buzz's own Claude
@@ -27,7 +32,7 @@ usage limits.
   whoever adds it runs it on Buzz's own Claude harness with their own sign-in. This plugin, your
   subscription and your workspace are never part of it.
 - **Synced settings:** permissions, model, thinking level and conversations sync across your
-  devices.
+  devices. Workspace, instructions and Artifacts stay on each computer.
 - **Huddle voice:** start a Huddle in your DM with the agent, or add it from the Huddle's members, and
   talk to it. `google/gemini-2.5-flash` transcribes your speech, the agent works on it in its Claude
   session for that room (with its tools, as for a typed message), and `openai/gpt-audio-mini` reads

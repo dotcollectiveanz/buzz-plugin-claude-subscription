@@ -27,7 +27,7 @@ import type {
   StandaloneTurn,
   TurnResult,
 } from "./buzz";
-import { ClaudeProcess } from "./claude";
+import { ARTIFACT, ClaudeProcess } from "./claude";
 import { type Config, config, DEFAULT_CONFIG } from "./settings";
 import { localSessions } from "./sessions";
 import { type Conversation, projectName, readTranscript } from "./transcript";
@@ -777,6 +777,7 @@ export class ClaudeRuntime {
           entry.config.workspace,
           entry.config.instructions,
           entry.config.scope,
+          entry.config.artifacts,
           entry.team,
           entry.name,
           this.buzz
@@ -785,7 +786,7 @@ export class ClaudeRuntime {
             .join(),
         ]),
       launch: async () => {
-        const { workspace, instructions, scope } = entry.config;
+        const { workspace, instructions, scope, artifacts } = entry.config;
         const delivery = entry.delivery;
         if (!delivery) throw new Error("Claude has no turn to start");
         return {
@@ -795,6 +796,7 @@ export class ClaudeRuntime {
             cwd: workspace,
             instructions,
           }),
+          platform: artifacts === "on" ? [ARTIFACT] : [],
         };
       },
     });
